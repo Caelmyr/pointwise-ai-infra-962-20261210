@@ -1,0 +1,22 @@
+{
+  "base": {"base":"decoder-q", "shape":[4,4], "rows":[[2,0,0,0],[0,3,0,0],[0,0,4,0],[0,0,0,5]], "checkpoint":"decoder-q-base"},
+  "lanes": [
+    {"lane":"compat", "shape":[4,4], "overlay_slots":0, "artifact":"decoder-q-base"},
+    {"lane":"resident", "shape":[4,4], "overlay_slots":1, "artifact":"decoder-q-base"}
+  ],
+  "job": {"job":"day-shards", "base":"decoder-q", "shards":[
+    {"shard":"east", "rows":[
+      {"key":"correction","revision":1,"scale":1,"output":[1,2,0,-1],"input":[1,0,2,-1]},
+      {"key":"correction","revision":0,"scale":20,"output":[1,2,0,-1],"input":[1,0,2,-1]}
+    ]},
+    {"shard":"west", "rows":[
+      {"key":"echo","revision":0,"scale":1,"output":[0,1,1,0],"input":[2,1,0,1]},
+      {"key":"correction","revision":9,"active":false,"output":"padding storage"}
+    ]},
+    {"shard":"north", "rows":[
+      {"key":"compensate","revision":0,"scale":-1,"output":[0,1,1,0],"input":[2,1,0,1]},
+      {"key":"correction","revision":1,"scale":1,"output":[1,2,0,-1],"input":[1,0,2,-1]}
+    ]}
+  ]},
+  "checkpoint":"decoder-q-day", "activation":[1,3,1,0]
+}

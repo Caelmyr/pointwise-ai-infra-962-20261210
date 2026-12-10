@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "20490:20490"
+    volumes:
+      - projections:/data
+volumes:
+  projections:
