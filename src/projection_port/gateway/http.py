@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from urllib.parse import unquote, urlsplit
 
+from ..errors import PortError
 from .contracts import MAX_BODY, connect
 from .service import dispatch, OPERATIONS
 
@@ -19,6 +20,8 @@ def route(db_path, method, path, body=b""):
             document = json.loads(body)
             with connect(db_path) as db:
                 return 200, dispatch(db, operation, document)
+        except PortError as exc:
+            return exc.http_status, exc.wire()
         except KeyError as exc:
             return 404, {"error": str(exc)}
         except ValueError as exc:

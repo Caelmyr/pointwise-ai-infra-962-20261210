@@ -4,6 +4,7 @@ from ..catalog import service as catalog
 from ..certification import service as certification
 from ..contributions import service as contributions
 from ..depot import service as depot
+from ..release import service as release
 from ..runner import service as runner
 from ..sessions import service as sessions
 from .contracts import transaction
@@ -66,6 +67,9 @@ OPERATIONS = {
     "preview": contributions.preview,
     "inspect": lambda db, p: assembly.inspect_job(db, p.get("job")),
     "export": export,
+    "publish": release.publish,
+    "release": lambda db, p: release.read_release(db, p),
+    "releases": lambda db, p: release.list_releases(db, p),
     "supplied-overlay": store_overlay,
     "artifact": lambda db, p: depot.fetch(db, p.get("tag")).wire(),
     "download": lambda db, p: depot.download(db, p.get("tag")),

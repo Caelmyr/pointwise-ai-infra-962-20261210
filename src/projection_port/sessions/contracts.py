@@ -23,6 +23,8 @@ class Request:
     width: int
     admitted: int
     chunks: tuple
+    admitted_artifact: str | None = None
+    admitted_checksum: str | None = None
 
     @property
     def progress(self):
@@ -32,10 +34,16 @@ class Request:
     def complete(self):
         return self.progress == self.width
 
+    def commitment(self):
+        """The weight semantics promised at acceptance for every fragment."""
+        return dict(generation=self.admitted, artifact=self.admitted_artifact,
+                    checksum=self.admitted_checksum)
+
     def wire(self):
         result = None
         if self.complete:
             result = [sum(row) for row in zip(*(part.sums for part in self.chunks), strict=True)]
         return dict(request=self.tag, lane=self.lane, width=self.width, progress=self.progress,
-                    admitted=self.admitted, complete=self.complete, result=result,
+                    admitted=self.admitted, commitment=self.commitment(),
+                    complete=self.complete, result=result,
                     chunks=[part.wire() for part in self.chunks])

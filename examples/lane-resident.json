@@ -1,0 +1,9 @@
+{
+  "lane": "resident",
+  "shape": [
+    4,
+    4
+  ],
+  "overlay_slots": 1,
+  "artifact": "decoder-q-base"
+}

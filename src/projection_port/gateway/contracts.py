@@ -6,6 +6,7 @@ from ..catalog import service as catalog
 from ..certification import service as certification
 from ..contributions import service as contributions
 from ..depot import service as depot
+from ..release import service as release
 from ..sessions import service as sessions
 
 MAX_BODY = 8 * 1024 * 1024
@@ -17,7 +18,7 @@ def connect(path):
     try:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA journal_mode=WAL")
-        for module in (catalog, contributions, depot, sessions, certification):
+        for module in (catalog, contributions, depot, sessions, certification, release):
             module.init(db)
         yield db
     finally:

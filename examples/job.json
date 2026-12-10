@@ -1,0 +1,112 @@
+{
+  "job": "day-shards",
+  "base": "decoder-q",
+  "shards": [
+    {
+      "shard": "east",
+      "rows": [
+        {
+          "key": "correction",
+          "revision": 1,
+          "scale": 1,
+          "output": [
+            1,
+            2,
+            0,
+            -1
+          ],
+          "input": [
+            1,
+            0,
+            2,
+            -1
+          ]
+        },
+        {
+          "key": "correction",
+          "revision": 0,
+          "scale": 20,
+          "output": [
+            1,
+            2,
+            0,
+            -1
+          ],
+          "input": [
+            1,
+            0,
+            2,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "shard": "west",
+      "rows": [
+        {
+          "key": "echo",
+          "revision": 0,
+          "scale": 1,
+          "output": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "input": [
+            2,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "key": "correction",
+          "revision": 9,
+          "active": false,
+          "output": "padding storage"
+        }
+      ]
+    },
+    {
+      "shard": "north",
+      "rows": [
+        {
+          "key": "compensate",
+          "revision": 0,
+          "scale": -1,
+          "output": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "input": [
+            2,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "key": "correction",
+          "revision": 1,
+          "scale": 1,
+          "output": [
+            1,
+            2,
+            0,
+            -1
+          ],
+          "input": [
+            1,
+            0,
+            2,
+            -1
+          ]
+        }
+      ]
+    }
+  ]
+}

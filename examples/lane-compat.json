@@ -1,0 +1,9 @@
+{
+  "lane": "compat",
+  "shape": [
+    4,
+    4
+  ],
+  "overlay_slots": 0,
+  "artifact": "decoder-q-base"
+}

@@ -11,7 +11,9 @@ def init(db):
             tag TEXT PRIMARY KEY,
             lane TEXT NOT NULL REFERENCES worker_lanes(tag),
             width INTEGER NOT NULL,
-            admitted INTEGER NOT NULL
+            admitted INTEGER NOT NULL,
+            admitted_artifact TEXT,
+            admitted_checksum TEXT
         )
     """)
     db.execute("""
@@ -26,11 +28,20 @@ def init(db):
             PRIMARY KEY(request,lo)
         )
     """)
+    # Databases created by earlier versions only recorded the admitted generation.
+    columns = {row[1] for row in db.execute("PRAGMA table_info(inference_requests)")}
+    if "admitted_artifact" not in columns:
+        db.execute("ALTER TABLE inference_requests ADD COLUMN admitted_artifact TEXT")
+    if "admitted_checksum" not in columns:
+        db.execute("ALTER TABLE inference_requests ADD COLUMN admitted_checksum TEXT")
 
 
 def load(db, tag):
     name(tag, "request")
-    head = db.execute("SELECT tag,lane,width,admitted FROM inference_requests WHERE tag=?", (tag,)).fetchone()
+    head = db.execute(
+        "SELECT tag,lane,width,admitted,admitted_artifact,admitted_checksum "
+        "FROM inference_requests WHERE tag=?", (tag,),
+    ).fetchone()
     if head is None:
         raise KeyError(f"unknown inference request {tag}")
     chunks = []
@@ -39,7 +50,7 @@ def load(db, tag):
         "WHERE request=? ORDER BY lo", (tag,),
     ):
         chunks.append(Chunk(lo, hi, tuple(json.loads(values)), tuple(json.loads(sums)), generation, artifact))
-    return Request(*head, tuple(chunks))
+    return Request(head[0], head[1], head[2], head[3], tuple(chunks), head[4], head[5])
 
 
 def insert(db, tag, execution):
